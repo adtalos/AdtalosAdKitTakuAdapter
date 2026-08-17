@@ -9,7 +9,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AdtalosAdKitTakuAdapter"
-  spec.version      = "1.0.1"
+  spec.version      = "1.0.2"
   spec.summary      = "AdtalosAdKit 广告 SDK 的Taku Adapter"
 
   spec.description  = <<-DESC
@@ -24,14 +24,16 @@ Pod::Spec.new do |spec|
   
   spec.ios.deployment_target = "12.0"
 
-  spec.vendored_frameworks  = "AdtalosAdKitTakuAdapter.xcframework"
+  spec.static_framework = true
+
+  spec.source_files = "AdtalosAdKitTakuAdapter/**/*.swift"
 
   spec.source = {
     :git => "https://github.com/adtalos/AdtalosAdKitTakuAdapter.git",
     :tag => spec.version.to_s
   }
 
-  spec.dependency 'AdtalosAdKit', '~> 1.0.2'
+  spec.dependency 'AdtalosAdKit', '~> 1.1.1'
   spec.dependency 'AnyThinkiOS', '~> 6.5.41'
 
   spec.swift_versions = ["5.7"]
