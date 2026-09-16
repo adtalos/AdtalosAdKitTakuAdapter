@@ -75,27 +75,34 @@ public class AdtalosSplashAdapter: AdtalosTakuBaseAdapter, ATBaseSplashAdapterPr
   ) {
     DispatchQueue.main.async { [weak self, weak window, weak bottomView] in
       guard let self, let ad = self.splashAd else { return }
-      if let bottomView = bottomView, let window = window {
-        window.addSubview(bottomView)
+      guard let window = window else {
+        ad.show()
+        return
+      }
+      // 聚合接口仍需要 Window 用于广告展示和跳转，但广告视图统一放入 VC 层级。
+      let viewController = inViewController
+      if let bottomView = bottomView {
+        // 底部自定义 View 与广告使用同一个控制器容器，避免被后续模态落地页遮挡关系打乱。
+        viewController.view.addSubview(bottomView)
         let size =
-          bottomView.bounds.size == .zero
-          ? CGSize(width: window.bounds.width, height: 0)
+          bottomView.bounds.size == .zero ? CGSize(width: window.bounds.width, height: 0)
           : bottomView.bounds.size
         bottomView.frame = CGRect(
           x: 0,
-          y: window.bounds.height - size.height,
+          y: viewController.view.bounds.height - size.height,
           width: window.bounds.width,
           height: size.height
         )
-        _ = ad.show(view: window, frame: CGRect(
+        // 通过 VC 展示广告，使落地页可以继续从该控制器向上 present。
+        _ = ad.show(viewController: viewController, frame: CGRect(
           x: 0,
           y: 0,
           width: window.bounds.width,
-          height: window.bounds.height - bottomView.frame.height
+          height: viewController.view.bounds.height - bottomView.frame.height
         ))
-        return
+      } else {
+        ad.show()
       }
-      ad.show()
     }
   }
 
