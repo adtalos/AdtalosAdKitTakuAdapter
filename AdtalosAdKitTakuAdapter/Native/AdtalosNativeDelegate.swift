@@ -50,16 +50,20 @@ class AdtalosNativeDelegate: NSObject, Listener, VideoListener {
         nativeObject.title = nativeResponse.title
         nativeObject.mainText = nativeResponse.desc
         nativeObject.ctaText = nativeResponse.buttonText
-        nativeObject.icon = nativeResponse.icon
-        nativeObject.mainImage = nativeResponse.image
-        nativeObject.logo = nativeResponse.logo
         nativeObject.logoUrl = nativeResponse.logoURL
-        nativeObject.videoUrl = nativeResponse.videoURL
+        let videoURL = nativeResponse.videoURL
+        nativeObject.videoUrl = videoURL
         nativeObject.iconUrl = nativeResponse.iconURL
-        nativeObject.imageUrl = nativeResponse.imageURL
+        nativeObject.imageUrl = nativeResponse.imageURL.isEmpty
+          ? nativeResponse.imageURLList.first : nativeResponse.imageURL
         nativeObject.mainImageWidth = CGFloat(nativeResponse.imageWidth)
         nativeObject.mainImageHeight = CGFloat(nativeResponse.imageHeight)
-        nativeObject.mediaView = nativeResponse.videoView
+        if nativeResponse.hasVideo,
+          !videoURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+          let videoView = nativeResponse.videoView
+        {
+          nativeObject.mediaView = videoView
+        }
         nativeObject.imageList = nativeResponse.imageURLList
 
         if let videoMetadata = nativeResponse.videoMetadata {

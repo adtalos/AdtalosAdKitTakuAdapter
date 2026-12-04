@@ -96,6 +96,11 @@ public class AdtalosTakuInfoAdapter: ATBaseInitAdapter {
       let token = serverContentDic["AdtalosToken"] as? String ?? ""
       let appToken = serverContentDic["AdtalosAppToken"] as? String ?? ""
 
+      SDK.setAdnInfo(
+        platform: "taku",
+        version: AdtalosTakuBaseAdapter.adapterSDKVersion
+      )
+
       // 优先使用预设的 joinKey/joinKey2，如果没有设置则使用默认空对象
       let joinKey = AdtalosTakuInfoAdapter.presetJoinKey ?? JoinKey()
       let joinKey2 = AdtalosTakuInfoAdapter.presetJoinKey2 ?? JoinKey()

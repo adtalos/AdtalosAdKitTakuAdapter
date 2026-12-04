@@ -18,7 +18,7 @@ enum TakuAdapterEvent: Int32 {
 
 @objc(AdtalosTakuBaseAdapter)
 public class AdtalosTakuBaseAdapter: ATBaseMediationAdapter {
-  @objc public static let adapterSDKVersion: String = "1.0.2"
+  @objc public static let adapterSDKVersion: String = "1.0.4"
 
   public override func initializeClassName() -> AnyClass {
     return AdtalosTakuInfoAdapter.self
@@ -87,9 +87,6 @@ public class AdtalosTakuBaseAdapter: ATBaseMediationAdapter {
     } else {
       let lossReason = convertLossReason(from: result.lossReasonType)
       ad.sendLossNotice(lossReason)
-      DispatchQueue.main.async {
-        ad.destroy()
-      }
     }
   }
 

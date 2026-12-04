@@ -30,7 +30,7 @@ class AdtalosNativeObject: ATCustomNetworkNativeAd {
       DispatchQueue.main.async { [weak self] in
         guard let self = self else { return }
 
-        if let feedAd = self.feedAd, feedAd.isLoaded, let feedView = feedAd.view {
+        if let feedView = self.feedAd?.view {
 
           // 保存 container 引用
           self.container = container
