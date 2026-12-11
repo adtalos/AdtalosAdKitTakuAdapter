@@ -18,7 +18,7 @@ enum TakuAdapterEvent: Int32 {
 
 @objc(AdtalosTakuBaseAdapter)
 public class AdtalosTakuBaseAdapter: ATBaseMediationAdapter {
-  @objc public static let adapterSDKVersion: String = "1.0.4"
+  @objc public static let adapterSDKVersion: String = "1.0.5"
 
   public override func initializeClassName() -> AnyClass {
     return AdtalosTakuInfoAdapter.self

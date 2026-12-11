@@ -29,19 +29,19 @@ class AdtalosRewardVideoAdapter: AdtalosTakuBaseAdapter, ATBaseRewardedAdapterPr
 
   public override func loadAD(with argument: ATAdMediationArgument) {
 
-    let serverContentDic = argument.serverContentDic
-    let slotId = serverContentDic["slot_id"] as? String ?? ""
-
-    rewardVideoAd = RewardVideoAd(unitID: slotId)
-    rewardVideoDelegate.rewardVideoAd = rewardVideoAd
-    rewardVideoAd?.listener = rewardVideoDelegate
-    rewardVideoAd?.videoListener = rewardVideoDelegate
-    rewardVideoAd?.autoRetry = 0
-    Self.reportTakuEvent(.takuLoad, ad: rewardVideoAd)
-
     DispatchQueue.main.async { [weak self] in
-      guard let self = self else { return }
-      self.rewardVideoAd?.load()
+      guard let self else { return }
+      let serverContentDic = argument.serverContentDic
+      let slotId = serverContentDic["slot_id"] as? String ?? ""
+
+      let ad = RewardVideoAd(unitID: slotId)
+      self.rewardVideoAd = ad
+      rewardVideoDelegate.rewardVideoAd = ad
+      ad.listener = rewardVideoDelegate
+      ad.videoListener = rewardVideoDelegate
+      ad.autoRetry = 0
+      Self.reportTakuEvent(.takuLoad, ad: ad)
+      ad.load()
     }
   }
 

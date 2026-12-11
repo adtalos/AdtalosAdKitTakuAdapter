@@ -32,21 +32,21 @@ public class AdtalosSplashAdapter: AdtalosTakuBaseAdapter, ATBaseSplashAdapterPr
   @MainActor
   public override func loadAD(with argument: ATAdMediationArgument) {
 
-    let serverContentDic = argument.serverContentDic
-    let slotId = serverContentDic["slot_id"] as? String ?? ""
-    bottomView?.removeFromSuperview()
-    bottomView = argument.localInfoDic[kATSplashExtraContainerViewKey] as? UIView
-    splashDelegate.bottomView = bottomView
-
-    splashAd = SplashAd(unitID: slotId)
-    splashDelegate.splashAd = splashAd
-    splashAd?.listener = splashDelegate
-    splashAd?.autoRetry = 0
-    Self.reportTakuEvent(.takuLoad, ad: splashAd)
-
     DispatchQueue.main.async { [weak self] in
-      guard let self = self else { return }
-      self.splashAd?.load()
+      guard let self else { return }
+      let serverContentDic = argument.serverContentDic
+      let slotId = serverContentDic["slot_id"] as? String ?? ""
+      bottomView?.removeFromSuperview()
+      bottomView = argument.localInfoDic[kATSplashExtraContainerViewKey] as? UIView
+      splashDelegate.bottomView = bottomView
+
+      let ad = SplashAd(unitID: slotId)
+      self.splashAd = ad
+      splashDelegate.splashAd = ad
+      ad.listener = splashDelegate
+      ad.autoRetry = 0
+      Self.reportTakuEvent(.takuLoad, ad: ad)
+      ad.load()
     }
   }
 

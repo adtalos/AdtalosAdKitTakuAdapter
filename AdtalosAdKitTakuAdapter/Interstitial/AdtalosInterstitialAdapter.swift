@@ -29,18 +29,18 @@ class AdtalosInterstitialAdapter: AdtalosTakuBaseAdapter, ATBaseInterstitialAdap
 
   public override func loadAD(with argument: ATAdMediationArgument) {
 
-    let serverContentDic = argument.serverContentDic
-    let slotId = serverContentDic["slot_id"] as? String ?? ""
-
-    interstitialAd = InterstitialAd(unitID: slotId)
-    interstitialDelegate.interstitialAd = interstitialAd
-    interstitialAd?.listener = interstitialDelegate
-    interstitialAd?.autoRetry = 0
-    Self.reportTakuEvent(.takuLoad, ad: interstitialAd)
-
     DispatchQueue.main.async { [weak self] in
-      guard let self = self else { return }
-      self.interstitialAd?.load()
+      guard let self else { return }
+      let serverContentDic = argument.serverContentDic
+      let slotId = serverContentDic["slot_id"] as? String ?? ""
+
+      let ad = InterstitialAd(unitID: slotId)
+      self.interstitialAd = ad
+      interstitialDelegate.interstitialAd = ad
+      ad.listener = interstitialDelegate
+      ad.autoRetry = 0
+      Self.reportTakuEvent(.takuLoad, ad: ad)
+      ad.load()
     }
   }
 

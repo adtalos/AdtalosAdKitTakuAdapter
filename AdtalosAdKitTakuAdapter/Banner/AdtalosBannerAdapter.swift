@@ -29,20 +29,20 @@ class AdtalosBannerAdapter: AdtalosTakuBaseAdapter, ATBaseBannerAdapterProtocol 
 
   public override func loadAD(with argument: ATAdMediationArgument) {
 
-    let serverContentDic = argument.serverContentDic
-    let slotId = serverContentDic["slot_id"] as? String ?? ""
-
-    bannerAd = BannerAd(
-      frame: CGRectMake(0, 0, argument.bannerSize.width, argument.bannerSize.height), unitID: slotId
-    )
-    bannerDelegate.bannerAd = bannerAd
-    bannerAd?.listener = bannerDelegate
-    bannerAd?.autoRetry = 0
-    Self.reportTakuEvent(.takuLoad, ad: bannerAd)
-
     DispatchQueue.main.async { [weak self] in
-      guard let self = self else { return }
-      self.bannerAd?.load()
+      guard let self else { return }
+      let serverContentDic = argument.serverContentDic
+      let slotId = serverContentDic["slot_id"] as? String ?? ""
+
+      let ad = BannerAd(
+        frame: CGRectMake(0, 0, argument.bannerSize.width, argument.bannerSize.height), unitID: slotId
+      )
+      self.bannerAd = ad
+      bannerDelegate.bannerAd = ad
+      ad.listener = bannerDelegate
+      ad.autoRetry = 0
+      Self.reportTakuEvent(.takuLoad, ad: ad)
+      ad.load()
     }
   }
 
